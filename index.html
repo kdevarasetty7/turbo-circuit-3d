@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURBO CIRCUIT 3D // Low-Poly Time Trial & Track Builder</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div class="top-bar">
+    <div class="title-badge" id="course-name">01 // SUNSET RIDGE</div>
+    <div class="nav-btns">
+      <button class="course-btn active" id="btn-course1" onclick="loadCourse('course1')">COURSE 01</button>
+      <button class="course-btn" id="btn-course2" onclick="loadCourse('course2')">COURSE 02</button>
+      <button class="editor-btn" id="btn-editor" onclick="toggleEditor()">TRACK EDITOR</button>
+      <button onclick="resetRun()">RESTART [R]</button>
+    </div>
+  </div>
+
+  <div class="editor-bar hidden" id="editor-bar">
+    <span style="font-size:0.85rem; color:#f59e0b; font-weight:bold;">ARROWS MOVE • PLACE:</span>
+    <button onclick="placePiece('straight')">+ ROAD</button>
+    <button onclick="placePiece('ramp')">+ RAMP</button>
+    <button onclick="placePiece('boost')">+ BOOST</button>
+    <button onclick="placePiece('checkpoint')">+ CHECKPOINT</button>
+    <button onclick="placePiece('finish')">+ FINISH</button>
+    <button onclick="clearCustomPieces()" style="border-color:#ef4444; color:#ef4444;">CLEAR</button>
+    <button onclick="toggleEditor()" style="background:#34d399; color:#0f172a;">TEST DRIVE ▶</button>
+  </div>
+
+  <div class="bottom-hud">
+    <div class="panel">
+      <div style="font-size:0.8rem; color:#94a3b8;">SPEED</div>
+      <div style="font-size:1.8rem; font-weight:800;"><span id="speed-val">0</span> <span style="font-size:0.9rem;">KM/H</span></div>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <div class="timer-big" id="timer-val">0.00s</div>
+      <div class="cp-status" id="cp-val">CHECKPOINTS: 0 / 2</div>
+      <div class="medal-row" id="medals-display"></div>
+    </div>
+
+    <div class="panel" style="text-align:right;">
+      <div style="font-size:0.8rem; color:#94a3b8;">PERSONAL BEST</div>
+      <div style="font-size:1.4rem; font-weight:800; color:#fbbf24;" id="best-val">--.--s</div>
+      <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">[WASD] Drive • [SPACE] Drift • [R] Reset</div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="finish-modal">
+    <h1>COURSE COMPLETE</h1>
+    <div class="earned-medal" id="earned-medal">GOLD MEDAL</div>
+    <p id="finish-time">FINAL TIME: 0.00s</p>
+    <button onclick="resetRun()" style="margin-top:0.5rem; padding:0.7rem 1.8rem;">RACE AGAIN [R]</button>
+  </div>
+
+  <script src="https://cloudflare.com"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
