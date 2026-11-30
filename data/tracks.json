@@ -1,0 +1,35 @@
+{
+  "course1": {
+    "name": "01 // SUNSET RIDGE",
+    "medals": { "author": 10.5, "gold": 12.0, "silver": 15.0, "bronze": 20.0 },
+    "start": { "x": 0, "y": 1, "z": 0, "angle": 0 },
+    "pieces": [
+      { "type": "straight", "x": 0, "y": 0, "z": 0 },
+      { "type": "straight", "x": 0, "y": 0, "z": -20 },
+      { "type": "checkpoint", "x": 0, "y": 0, "z": -40, "index": 1 },
+      { "type": "ramp", "x": 0, "y": 0, "z": -60 },
+      { "type": "straight", "x": 0, "y": 0, "z": -100 },
+      { "type": "boost", "x": 0, "y": 0, "z": -120 },
+      { "type": "checkpoint", "x": 0, "y": 0, "z": -140, "index": 2 },
+      { "type": "straight", "x": 0, "y": 0, "z": -160 },
+      { "type": "finish", "x": 0, "y": 0, "z": -180 }
+    ]
+  },
+  "course2": {
+    "name": "02 // SKYLINE CHICANE",
+    "medals": { "author": 13.0, "gold": 15.0, "silver": 18.5, "bronze": 24.0 },
+    "start": { "x": 0, "y": 1, "z": 0, "angle": 0 },
+    "pieces": [
+      { "type": "straight", "x": 0, "y": 0, "z": 0 },
+      { "type": "boost", "x": 0, "y": 0, "z": -20 },
+      { "type": "ramp", "x": 0, "y": 0, "z": -40 },
+      { "type": "checkpoint", "x": 0, "y": 0, "z": -85, "index": 1 },
+      { "type": "straight", "x": -10, "y": 0, "z": -105 },
+      { "type": "straight", "x": -10, "y": 0, "z": -125 },
+      { "type": "checkpoint", "x": -10, "y": 0, "z": -145, "index": 2 },
+      { "type": "straight", "x": 0, "y": 0, "z": -165 },
+      { "type": "boost", "x": 0, "y": 0, "z": -185 },
+      { "type": "finish", "x": 0, "y": 0, "z": -205 }
+    ]
+  }
+}
