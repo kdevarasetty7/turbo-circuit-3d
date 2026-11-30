@@ -163,9 +163,44 @@ window.addEventListener('keyup', e => {
 async function init() {
   try {
     const res = await fetch('./data/tracks.json');
+    if (!res.ok) throw new Error('JSON not found');
     courses = await res.json();
   } catch {
-    courses = {};
+    courses = {
+      course1: {
+        name: "01 // SUNSET RIDGE",
+        medals: { author: 10.5, gold: 12.0, silver: 15.0, bronze: 20.0 },
+        start: { x: 0, y: 1, z: 0, angle: 0 },
+        pieces: [
+          { type: "straight", x: 0, y: 0, z: 0 },
+          { type: "straight", x: 0, y: 0, z: -20 },
+          { type: "checkpoint", x: 0, y: 0, z: -40, index: 1 },
+          { type: "ramp", x: 0, y: 0, z: -60 },
+          { type: "straight", x: 0, y: 0, z: -100 },
+          { type: "boost", x: 0, y: 0, z: -120 },
+          { type: "checkpoint", x: 0, y: 0, z: -140, index: 2 },
+          { type: "straight", x: 0, y: 0, z: -160 },
+          { type: "finish", x: 0, y: 0, z: -180 }
+        ]
+      },
+      course2: {
+        name: "02 // SKYLINE CHICANE",
+        medals: { author: 13.0, gold: 15.0, silver: 18.5, bronze: 24.0 },
+        start: { x: 0, y: 1, z: 0, angle: 0 },
+        pieces: [
+          { type: "straight", x: 0, y: 0, z: 0 },
+          { type: "boost", x: 0, y: 0, z: -20 },
+          { type: "ramp", x: 0, y: 0, z: -40 },
+          { type: "checkpoint", x: 0, y: 0, z: -85, index: 1 },
+          { type: "straight", x: -10, y: 0, z: -105 },
+          { type: "straight", x: -10, y: 0, z: -125 },
+          { type: "checkpoint", x: -10, y: 0, z: -145, index: 2 },
+          { type: "straight", x: 0, y: 0, z: -165 },
+          { type: "boost", x: 0, y: 0, z: -185 },
+          { type: "finish", x: 0, y: 0, z: -205 }
+        ]
+      }
+    };
   }
   loadCourse('course1');
 }
@@ -262,58 +297,53 @@ function buildCourseMesh() {
       );
       arch.position.set(p.x, p.y + 3.5, p.z);
       trackGroup.add(arch);
-      checkpoints.push({ x: p.x, y: p.y, z: p.z, index: idx, mesh: arch });
-    }
-
-    if (p.type === 'finish') {
-      const arch = new THREE.Mesh(
-        new THREE.BoxGeometry(w, 8, 1.2),
-        new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true })
-      );
-      arch.position.set(p.x, p.y + 4, p.z);
-      trackGroup.add(arch);
-      finishGate = { x: p.x, y: p.y, z: p.z };
-    }
-  });
-
-  totalCheckpoints = checkpoints.length;
-  cpEl.textContent = `CHECKPOINTS: 0 / ${totalCheckpoints}`;
+checkpoints.push({ x: p.x, y: p.y, z: p.z, index: idx, mesh: arch });
 }
-
+if (p.type === 'finish') {
+const arch = new THREE.Mesh(
+new THREE.BoxGeometry(w, 8, 1.2),
+new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true })
+);
+arch.position.set(p.x, p.y + 4, p.z);
+trackGroup.add(arch);
+finishGate = { x: p.x, y: p.y, z: p.z };
+}
+});
+totalCheckpoints = checkpoints.length;
+cpEl.textContent = CHECKPOINTS: 0 / ${totalCheckpoints};
+}
 function resetRun() {
-  if (!currentCourse) return;
-  state.x = currentCourse.start.x;
-  state.y = currentCourse.start.y;
-  state.z = currentCourse.start.z;
-  state.vx = 0;
-  state.vy = 0;
-  state.vz = 0;
-  state.angle = currentCourse.start.angle || 0;
-  nextCheckpoint = 1;
-  startTime = null;
-  finished = false;
-  currentGhost = [];
-  ghostFrame = 0;
-  ghostCar.visible = false;
-  timerEl.textContent = '0.00s';
-  cpEl.textContent = `CHECKPOINTS: 0 / ${totalCheckpoints}`;
-  checkpoints.forEach(c => c.mesh.material.color.set(0xf59e0b));
-  finishModal.classList.add('hidden');
+if (!currentCourse) return;
+state.x = currentCourse.start.x;
+state.y = currentCourse.start.y;
+state.z = currentCourse.start.z;
+state.vx = 0;
+state.vy = 0;
+state.vz = 0;
+state.angle = currentCourse.start.angle || 0;
+nextCheckpoint = 1;
+startTime = null;
+finished = false;
+currentGhost = [];
+ghostFrame = 0;
+ghostCar.visible = false;
+timerEl.textContent = '0.00s';
+cpEl.textContent = CHECKPOINTS: 0 / ${totalCheckpoints};
+checkpoints.forEach(c => c.mesh.material.color.set(0xf59e0b));
+finishModal.classList.add('hidden');
 }
-
 function toggleEditor() {
-  editorMode = !editorMode;
-  editorBar.classList.toggle('hidden', !editorMode);
-  cursorMesh.visible = editorMode;
-  document.getElementById('btn-editor').classList.toggle('active', editorMode);
-  if (editorMode) {
-    camera.position.set(cursorPos.x, 28, cursorPos.z + 25);
-    camera.lookAt(cursorPos.x, 0, cursorPos.z);
-  } else {
-    resetRun();
-  }
+editorMode = !editorMode;
+editorBar.classList.toggle('hidden', !editorMode);
+cursorMesh.visible = editorMode;
+document.getElementById('btn-editor').classList.toggle('active', editorMode);
+if (editorMode) {
+camera.position.set(cursorPos.x, 28, cursorPos.z + 25);
+camera.lookAt(cursorPos.x, 0, cursorPos.z);
+} else {
+resetRun();
 }
-
+}
 function placePiece(type) {
 if (!editorMode || !currentCourse) return;
 currentCourse.pieces.push({ type, x: cursorPos.x, y: cursorPos.y, z: cursorPos.z });
